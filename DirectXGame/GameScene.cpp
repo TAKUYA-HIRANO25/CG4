@@ -2,8 +2,33 @@
 
 using namespace KamataEngine;
 
-void GameScene::Initialize() {}
+GameScene::GameScene() {}
+
+GameScene::~GameScene() {
+	delete model_; 
+	Model2::StaticFinalize();
+}
+
+void GameScene::Initialize() {
+	Model2::StaticInitialize();
+
+	worldTranform_.Initialize(); 
+
+	texture_ = TextureManager::Load("uvChecker.png");
+	model_ = Model2::Create();
+}
 
 void GameScene::Update() {}
 
-void GameScene::Drow() {}
+void GameScene::Drow() {
+	// DirectXCommon インスタンスの取得
+	KamataEngine::DirectXCommon* dxCommon = DirectXCommon::GetInstance();
+
+	// 3Dモデル描画前処理
+	Model2::PreDraw(dxCommon->GetCommandList());
+
+	model_->Draw(worldTranform_, camera_, texture_); 
+
+	// 3Dモデル描画後処理
+	Model2::PostDraw();
+}
