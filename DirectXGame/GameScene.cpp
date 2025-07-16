@@ -13,6 +13,7 @@ void GameScene::Initialize() {
 	Model2::StaticInitialize();
 
 	worldTranform_.Initialize(); 
+	camera_.Initialize();
 
 	texture_ = TextureManager::Load("uvChecker.png");
 	model_ = Model2::Create();
