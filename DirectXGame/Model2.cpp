@@ -131,49 +131,60 @@ Model2* Model2::CreateSphere(uint32_t divisionVertial, uint32_t divisionHorizont
 	return instance;
 }
 
-Model2* Model2::CreateSqhere() { 
+Model2* Model2::CreateSqhere(int count) { 
 	// メモリ確保
 	Model2* instance = new Model2;
 	std::vector<Mesh::VertexPosNormalUv> vertices;
 	std::vector<uint32_t> indices;
+
+	const float squareSize = 1.0f;
 
 	// 頂点数
 	const uint32_t kNumVertices = 4;
 	// インデックス数
 	const uint32_t kNumIndices = 6;
 
-	vertices.resize(kNumVertices);
-	indices.resize(kNumIndices);
+	vertices.resize(count * kNumVertices);
+	indices.resize(count * kNumIndices);
 
-	// 左下
-	vertices[0].pos = {-0.5f, -0.5f, 0.0f};
-	vertices[0].uv = {0.0f, 1.0f};
-	vertices[0].normal = {0.0f, 0.0f, -1.0f};
-	// 左上
-	vertices[1].pos = {-0.5f, 0.5f, 0.0f};
-	vertices[1].uv = {0.0f, 0.0f};
-	vertices[1].normal = {0.0f, 0.0f, -1.0f};
-	// 右下
-	vertices[2].pos = {0.5f, -0.5f, 0.0f};
-	vertices[2].uv = {1.0f, 1.0f};
-	vertices[2].normal = {0.0f, 0.0f, -1.0f};
-	// 右上
-	vertices[3].pos = {0.5f, 0.5f, 0.0f};
-	vertices[3].uv = {1.0f, 0.0f};
-	vertices[3].normal = {0.0f, 0.0f, -1.0f};
+	for (int i = 0; i < count; ++i) {
+		float offsetX = i * squareSize;
 
-	// インデックス
-	indices[0] = 0;
-	indices[1] = 1;
-	indices[2] = 2;
-	indices[3] = 1;
-	indices[4] = 3;
-	indices[5] = 2;
+		int Vi = i * kNumVertices;
+		int Zi = i * kNumIndices;
+
+		// 左下
+		vertices[Vi + 0].pos = {offsetX - 0.5f, -0.5f, 0.0f};
+		vertices[Vi + 0].uv = {0.0f, 1.0f};
+		vertices[Vi + 0].normal = {0.0f, 0.0f, -1.0f};
+
+		// 左上
+		vertices[Vi + 1].pos = {offsetX - 0.5f, 0.5f, 0.0f};
+		vertices[Vi + 1].uv = {0.0f, 0.0f};
+		vertices[Vi + 1].normal = {0.0f, 0.0f, -1.0f};
+
+		// 右下
+		vertices[Vi + 2].pos = {offsetX + 0.5f, -0.5f, 0.0f};
+		vertices[Vi + 2].uv = {1.0f, 1.0f};
+		vertices[Vi + 2].normal = {0.0f, 0.0f, -1.0f};
+
+		// 右上
+		vertices[Vi + 3].pos = {offsetX + 0.5f, 0.5f, 0.0f};
+		vertices[Vi + 3].uv = {1.0f, 0.0f};
+		vertices[Vi + 3].normal = {0.0f, 0.0f, -1.0f};
+
+		// インデックス
+		indices[Zi + 0] = Vi + 0;
+		indices[Zi + 1] = Vi + 1;
+		indices[Zi + 2] = Vi + 2;
+		indices[Zi + 3] = Vi + 1;
+		indices[Zi + 4] = Vi + 3;
+		indices[Zi + 5] = Vi + 2;
+	}
 
 	instance->InitializeFromVertices(vertices, indices);
 
 	return instance;
-
 }
 
 void Model2::PreDraw(ID3D12GraphicsCommandList* commandList) { ModelCommon2::GetInstance()->PreDraw(commandList); }
