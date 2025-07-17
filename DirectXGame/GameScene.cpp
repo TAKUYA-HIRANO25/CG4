@@ -16,7 +16,8 @@ void GameScene::Initialize() {
 	camera_.Initialize();
 
 	texture_ = TextureManager::Load("uvChecker.png");
-	model_ = Model2::Create();
+	model_ = new Model2();
+	model_ = Model2::CreateSqhere();
 }
 
 void GameScene::Update() {}
