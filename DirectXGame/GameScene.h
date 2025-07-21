@@ -22,4 +22,10 @@ private:
 	uint32_t texture_ = 0;
 	// カメラ
 	KamataEngine::Camera camera_;
+
+	KamataEngine::DebugCamera* debugCamera_ = nullptr;
+
+	bool isDebugCameraActive_ = false;
+
+	KamataEngine::Input* input = nullptr;
 };

@@ -140,6 +140,9 @@ public: // 静的メンバ関数
 	//四角形モデル生成
 	static Model2* CreateSqhere(int count);
 
+	//リングモデル生成
+	static Model2* CreateRing(uint32_t divideCount);
+
 	/// <summary>
 	/// 描画前処理
 	/// </summary>

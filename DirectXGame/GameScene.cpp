@@ -12,15 +12,39 @@ GameScene::~GameScene() {
 void GameScene::Initialize() {
 	Model2::StaticInitialize();
 
+	input = Input::GetInstance();
+
 	worldTranform_.Initialize(); 
 	camera_.Initialize();
 
 	texture_ = TextureManager::Load("uvChecker.png");
 	model_ = new Model2();
-	model_ = Model2::CreateSqhere(5);
+	model_ = Model2::CreateRing(4);
+
+	debugCamera_ = new DebugCamera(1280, 720);
 }
 
-void GameScene::Update() {}
+void GameScene::Update() {
+
+if (input->TriggerKey(DIK_D)) {
+		if (!isDebugCameraActive_) {
+			isDebugCameraActive_ = true;
+		} else {
+			isDebugCameraActive_ = false;
+		}
+	}
+
+	if (isDebugCameraActive_) {
+		// デバッグカメラの更新
+		debugCamera_->Update();
+		camera_.matView = debugCamera_->GetCamera().matView;
+		camera_.matProjection = debugCamera_->GetCamera().matProjection;
+		// ビュープロジェクション行列の転送
+		camera_.TransferMatrix();
+	} else {
+		camera_.TransferMatrix();
+	}
+}
 
 void GameScene::Drow() {
 	// DirectXCommon インスタンスの取得
