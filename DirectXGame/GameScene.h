@@ -11,7 +11,7 @@ public:
 
 	void Update();
 
-	void Drow();
+	void Draw();
 
 private:
 	// ワールド変換データ

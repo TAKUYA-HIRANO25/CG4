@@ -46,7 +46,7 @@ if (input->TriggerKey(DIK_D)) {
 	}
 }
 
-void GameScene::Drow() {
+void GameScene::Draw() {
 	// DirectXCommon インスタンスの取得
 	KamataEngine::DirectXCommon* dxCommon = DirectXCommon::GetInstance();
 
