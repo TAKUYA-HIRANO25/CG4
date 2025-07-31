@@ -1,6 +1,7 @@
 #pragma once
 #include "KamataEngine.h"
 #include "Model2.h"
+#include "Stage.h"
 class GameScene {
 public:
 	GameScene();
@@ -32,4 +33,6 @@ private:
 	KamataEngine::Input* input = nullptr;
 
 	bool isFinished_ = false;
+
+	Stage* stage_ = nullptr;
 };

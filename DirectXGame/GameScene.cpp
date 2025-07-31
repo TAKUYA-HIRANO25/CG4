@@ -7,6 +7,7 @@ GameScene::GameScene() {}
 GameScene::~GameScene() {
 	delete model_; 
 	Model2::StaticFinalize();
+	delete stage_;
 }
 
 void GameScene::Initialize() {
@@ -22,12 +23,17 @@ void GameScene::Initialize() {
 	model_ = Model2::CreateRing(4);
 
 	debugCamera_ = new DebugCamera(1280, 720);
+
+	stage_ = new Stage();
+	stage_->Initialize();
 }
 
 void GameScene::Update() {
 	if (input->TriggerKey(DIK_ESCAPE)) {
 		isFinished_ = true;
 	}
+
+	stage_->Update();
 
 	if (input->TriggerKey(DIK_D)) {
 		if (!isDebugCameraActive_) {
@@ -52,6 +58,12 @@ void GameScene::Update() {
 void GameScene::Draw() {
 	// DirectXCommon インスタンスの取得
 	KamataEngine::DirectXCommon* dxCommon = DirectXCommon::GetInstance();
+
+	Sprite::PreDraw(dxCommon->GetCommandList());
+
+	stage_->Draw();
+
+	Sprite::PostDraw();
 
 	// 3Dモデル描画前処理
 	Model2::PreDraw(dxCommon->GetCommandList());

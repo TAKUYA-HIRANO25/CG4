@@ -13,7 +13,7 @@ enum class Scene {
 	kGame,
 };
 
-Scene scene = Scene::kTitle;
+Scene scene = Scene::kGame;
 
 void ChangeScene();
 void UpdateScene();
@@ -23,8 +23,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	KamataEngine::Initialize(L"LE3C_20_ヒラノ_タクヤ_CG4");
 	DirectXCommon* dxCommon = DirectXCommon::GetInstance();
 
-	titleScene = new TitleScene();
-	titleScene->Initialize();
+	gameScene = new GameScene();
+	gameScene->Initialize();
 
 	while (true) {
 
