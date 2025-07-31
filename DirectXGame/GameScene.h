@@ -13,9 +13,11 @@ public:
 
 	void Draw();
 
+	bool IsFinished() { return isFinished_; }
+
 private:
 	// ワールド変換データ
-	KamataEngine::WorldTransform worldTranform_;
+	KamataEngine::WorldTransform worldTransform_;
 	// モデル
 	KamataEngine::Model2* model_ = nullptr;
 	// テクスチャハンドル
@@ -28,4 +30,6 @@ private:
 	bool isDebugCameraActive_ = false;
 
 	KamataEngine::Input* input = nullptr;
+
+	bool isFinished_ = false;
 };

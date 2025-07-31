@@ -14,7 +14,7 @@ void GameScene::Initialize() {
 
 	input = Input::GetInstance();
 
-	worldTranform_.Initialize(); 
+	worldTransform_.Initialize(); 
 	camera_.Initialize();
 
 	texture_ = TextureManager::Load("uvChecker.png");
@@ -25,8 +25,11 @@ void GameScene::Initialize() {
 }
 
 void GameScene::Update() {
+	if (input->TriggerKey(DIK_ESCAPE)) {
+		isFinished_ = true;
+	}
 
-if (input->TriggerKey(DIK_D)) {
+	if (input->TriggerKey(DIK_D)) {
 		if (!isDebugCameraActive_) {
 			isDebugCameraActive_ = true;
 		} else {
@@ -53,7 +56,7 @@ void GameScene::Draw() {
 	// 3Dモデル描画前処理
 	Model2::PreDraw(dxCommon->GetCommandList());
 
-	model_->Draw(worldTranform_, camera_, texture_); 
+	model_->Draw(worldTransform_, camera_, texture_); 
 
 	// 3Dモデル描画後処理
 	Model2::PostDraw();

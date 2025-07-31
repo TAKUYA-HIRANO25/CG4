@@ -34,5 +34,7 @@ private:
 	// 終了フラグ
 	bool finished_ = false;
 
-	float time = 0;
+	float titleTime = 0;
+	float startTime = 0;
+	bool isStart = true;
 };
