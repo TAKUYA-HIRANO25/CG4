@@ -5,7 +5,7 @@ using namespace KamataEngine;
 using namespace KamataEngine::MathUtility;
 
 void Player::Initialize(KamataEngine::Model* model) {
-	assert(model);
+	//assert(model);
 	model_ = model;
 
 	input_ = Input::GetInstance();
