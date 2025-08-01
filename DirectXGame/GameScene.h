@@ -2,6 +2,7 @@
 #include "KamataEngine.h"
 #include "Model2.h"
 #include "Stage.h"
+#include "Player.h"
 class GameScene {
 public:
 	GameScene();
@@ -35,4 +36,7 @@ private:
 	bool isFinished_ = false;
 
 	Stage* stage_ = nullptr;
+
+	KamataEngine::Model* modelPlayer_ = nullptr;
+	Player* player_ = nullptr;
 };

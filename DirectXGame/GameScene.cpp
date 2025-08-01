@@ -8,6 +8,8 @@ GameScene::~GameScene() {
 	delete model_; 
 	Model2::StaticFinalize();
 	delete stage_;
+	delete player_;
+	delete modelPlayer_;
 }
 
 void GameScene::Initialize() {
@@ -26,6 +28,10 @@ void GameScene::Initialize() {
 
 	stage_ = new Stage();
 	stage_->Initialize();
+
+	modelPlayer_ = Model::CreateFromOBJ("Player", true);
+	player_ = new Player();
+	player_->Initialize(modelPlayer_);
 }
 
 void GameScene::Update() {
@@ -34,6 +40,8 @@ void GameScene::Update() {
 	}
 
 	stage_->Update();
+
+	player_->Update();
 
 	if (input->TriggerKey(DIK_D)) {
 		if (!isDebugCameraActive_) {
@@ -65,11 +73,19 @@ void GameScene::Draw() {
 
 	Sprite::PostDraw();
 
-	// 3Dモデル描画前処理
-	Model2::PreDraw(dxCommon->GetCommandList());
+	dxCommon->ClearDepthBuffer();
 
-	model_->Draw(worldTransform_, camera_, texture_); 
 
-	// 3Dモデル描画後処理
-	Model2::PostDraw();
+	Model::PreDraw(dxCommon->GetCommandList());
+
+	player_->Draw(camera_);
+
+	Model::PostDraw();
+
+	
+	Sprite::PreDraw(dxCommon->GetCommandList());
+
+
+
+	Sprite::PostDraw();
 }
