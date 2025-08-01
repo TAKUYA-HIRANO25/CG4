@@ -3,6 +3,7 @@
 #include "Model2.h"
 #include "Stage.h"
 #include "Player.h"
+#include "Meter.h"
 class GameScene {
 public:
 	GameScene();
@@ -39,4 +40,7 @@ private:
 
 	KamataEngine::Model* modelPlayer_ = nullptr;
 	Player* player_ = nullptr;
+
+	Meter* meter_ = nullptr;
+
 };

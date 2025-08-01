@@ -10,6 +10,7 @@ GameScene::~GameScene() {
 	delete stage_;
 	delete player_;
 	delete modelPlayer_;
+	delete meter_;
 }
 
 void GameScene::Initialize() {
@@ -32,6 +33,9 @@ void GameScene::Initialize() {
 	modelPlayer_ = Model::CreateFromOBJ("Player", true);
 	player_ = new Player();
 	player_->Initialize(modelPlayer_);
+
+	meter_ = new Meter();	
+	meter_->Initialize();	
 }
 
 void GameScene::Update() {
@@ -42,6 +46,8 @@ void GameScene::Update() {
 	stage_->Update();
 
 	player_->Update();
+
+	meter_->Update();
 
 	if (input->TriggerKey(DIK_D)) {
 		if (!isDebugCameraActive_) {
@@ -85,7 +91,7 @@ void GameScene::Draw() {
 	
 	Sprite::PreDraw(dxCommon->GetCommandList());
 
-
+	meter_->Draw();
 
 	Sprite::PostDraw();
 }
