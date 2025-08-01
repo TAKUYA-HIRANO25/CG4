@@ -24,6 +24,10 @@ void Meter::Update() {
 	if (Size > 0) {
 		Size -= 0.5f;
 	}
+
+	if (Size <= 0) {
+		Size = 300;
+	}
 	greenSprite_->SetSize({Size, 50.0f});
 }
 
