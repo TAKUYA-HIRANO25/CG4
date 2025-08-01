@@ -36,6 +36,9 @@ void GameScene::Initialize() {
 
 	meter_ = new Meter();	
 	meter_->Initialize();	
+
+	number_ = new Number();
+	number_->Initialize();	
 }
 
 void GameScene::Update() {
@@ -48,6 +51,8 @@ void GameScene::Update() {
 	player_->Update();
 
 	meter_->Update();
+
+	number_->Update();
 
 	if (input->TriggerKey(DIK_D)) {
 		if (!isDebugCameraActive_) {
@@ -92,6 +97,8 @@ void GameScene::Draw() {
 	Sprite::PreDraw(dxCommon->GetCommandList());
 
 	meter_->Draw();
+
+	number_->Draw();	
 
 	Sprite::PostDraw();
 }

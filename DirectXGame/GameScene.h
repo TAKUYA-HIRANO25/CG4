@@ -4,6 +4,8 @@
 #include "Stage.h"
 #include "Player.h"
 #include "Meter.h"
+#include "Number.h"
+
 class GameScene {
 public:
 	GameScene();
@@ -42,5 +44,8 @@ private:
 	Player* player_ = nullptr;
 
 	Meter* meter_ = nullptr;
+
+
+	Number* number_ = nullptr;	
 
 };
